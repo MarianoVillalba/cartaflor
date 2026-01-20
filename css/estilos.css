@@ -1,0 +1,300 @@
+/* ========================= */
+/* RESET */
+/* ========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ========================= */
+/* BODY */
+/* ========================= */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fbc2eb, #a18cd1);
+    color: #4c1d95;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ========================= */
+/* CONTENEDOR */
+/* ========================= */
+.container {
+    width: 100%;
+    max-width: 480px;
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ========================= */
+/* CARTA */
+/* ========================= */
+.carta {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+
+    animation: aparecer 1s ease;
+}
+
+/* ========================= */
+/* CONTENIDO CARTA */
+/* ========================= */
+.carta-contenido {
+    padding: 30px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* SCROLL */
+.carta-contenido::-webkit-scrollbar {
+    width: 6px;
+}
+
+.carta-contenido::-webkit-scrollbar-thumb {
+    background: #c084fc;
+    border-radius: 10px;
+}
+
+/* ========================= */
+/* TEXTO */
+/* ========================= */
+.carta-contenido h1 {
+    text-align: center;
+    font-size: 22px;
+    color: #a855f7;
+    margin-bottom: 18px;
+}
+
+.carta-contenido p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.firma {
+    margin-top: 30px;
+    text-align: right;
+    font-weight: 600;
+    color: #7e22ce;
+}
+
+/* ========================= */
+/* GALERÍA */
+/* ========================= */
+.galeria-amor {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.galeria-amor h2 {
+    margin-bottom: 30px;
+    font-size: 22px;
+    color: #7e22ce;
+}
+
+/* ========================= */
+/* FOTOS POLAROID */
+/* ========================= */
+.fotos {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.foto-card {
+    width: 220px;
+    background: white;
+    padding: 12px 12px 26px;
+    border-radius: 6px;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.foto-card:nth-child(2) {
+    transform: rotate(2deg);
+}
+
+.foto-card:hover {
+    transform: rotate(0deg) scale(1.06);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.foto-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.foto-card p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #5b2d8b;
+}
+
+/* ========================= */
+/* FLORES */
+/* ========================= */
+.flores {
+    margin-top: 60px;
+    font-size: 26px;
+    opacity: 0.75;
+    text-align: center;
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+.footer-amor {
+    width: 100%;
+    margin-top: 40px;
+    padding: 14px 20px;
+
+    text-align: center;
+    font-size: 15px;
+    color: #6b21a8;
+
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    backdrop-filter: blur(6px);
+
+    animation: subir 1.2s ease;
+}
+
+/* ========================= */
+/* ANIMACIONES */
+/* ========================= */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes subir {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+@media (max-width: 480px) {
+    .carta {
+        max-height: 85vh;
+    }
+
+    .foto-card {
+        width: 90%;
+    }
+}
+
+/* ========================= */
+/* RESPONSIVE CELULARES */
+/* ========================= */
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    /* CARTA */
+    .carta {
+        width: 100%;
+        max-height: 85vh;
+        border-radius: 16px;
+    }
+
+    .carta-contenido {
+        padding: 20px;
+    }
+
+    .carta-contenido h1 {
+        font-size: 20px;
+    }
+
+    .carta-contenido p {
+        font-size: 14.5px;
+        line-height: 1.65;
+    }
+
+    .firma {
+        font-size: 14px;
+    }
+
+    /* GALERÍA */
+    .galeria-amor {
+        margin-top: 40px;
+    }
+
+    .galeria-amor h2 {
+        font-size: 20px;
+        margin-bottom: 24px;
+    }
+
+    /* FOTOS */
+    .fotos {
+        gap: 20px;
+    }
+
+    .foto-card {
+        width: 100%;
+        max-width: 320px;
+        transform: rotate(0deg);
+    }
+
+    .foto-card img {
+        height: 200px;
+    }
+
+    .foto-card p {
+        font-size: 13.5px;
+    }
+
+    /* FLORES */
+    .flores {
+        font-size: 22px;
+        margin-top: 40px;
+    }
+
+    /* FOOTER */
+    .footer-amor {
+        margin-top: 30px;
+        font-size: 14px;
+        padding: 12px 16px;
+        border-radius: 16px;
+    }
+}
